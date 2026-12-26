@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Effective prime parts of polynomial values and a question of Erd\H{o}s},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Effective prime parts}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\bit}{\ell}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lnorm}[1]{\mathcal L(#1)}
+\newcommand{\size}[1]{\ell(#1)}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\hier}[2]{\mathcal T(#1,#2)}
+\newcommand{\cut}[2]{\mathcal C(#1,#2)}
+\newcommand{\SD}[1]{\left[#1\right]_S}
+\newcommand{\BP}{B(n,k)}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Effective prime parts of polynomial values\\and a question of Erd\H{o}s\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+
+\begin{abstract}\normalsize
+For a separable polynomial $f$ of degree $k$, we give an explicit sufficient condition for every divisor $d$ of $f(n)\ne0$ to satisfy $d<n^{1+1/u}$. The logarithmic cost of the primes is $\log\rad d$. For a nonsingular binary form $F$ of degree $k\ge3$ the corresponding bound is $d<|F(x,y)|^{(2+1/u)/k}$. We give the constants by specializing an effective short-vector inequality. This answers a request of Erd\H{o}s about blocks of consecutive integers and gives a pointwise lower bound in Problem 684. A bound uniform in the number of primes alone holds precisely when the block has length one or the support has size at most one. These results have Lean proofs. We also obtain a simultaneous upper bound for a cutoff of Erd\H{o}s along a sequence of entire rows of Pascal's triangle.
+\end{abstract}
+
+\section{An effective estimate for moving sets of primes}
+
+For $m\in\Z\setminus\{0\}$ and a finite set of primes $S$, write
+$\SD m=\prod_{p\in S}p^{\nu_p(m)}$. Write $\rad m$ for the product of the distinct primes dividing $m$, and $\Lnorm f$ for the sum of absolute values of the coefficients of $f$. All logarithms are natural unless a base is displayed. For integers $k,u\ge1$ put
+\[
+  \size{k,u}=1+\lfloor\log_2\max(4k+2,8u)\rfloor,\qquad
+  \hier{k}{u}=2^{15\cdot2^{62}u^4\size{k,u}^3}.
+\]
+
+\begin{theorem}\label{t:one}
+Let $f\in\Z[X]$ have degree $k\ge1$ and be separable over $\Q$. Let $n\ge2$ and let $d$ be a positive divisor of $f(n)\ne0$. For every integer $u\ge1$,
+\begin{equation}\label{eq:one}
+ \log n\ \ge\ \hier{k}{u}\max\{8,\log\Lnorm f,\log\rad d\}
+     \quad\Longrightarrow\quad d<n^{1+1/u}.
+\end{equation}
+\end{theorem}
+Take $d=\SD{f(n)}$. The cost $\log\rad d$ is at most $\sum_{p\in S}\log p$, with no dependence on the powers of those primes. Both $S$ and $f$ may change with $n$. Negative arguments are treated by replacing $f(X)$ by $f(-X)$.
+
+For the product $P_k(n)=(n+1)\cdots(n+k)$, the coefficient sum is $(k+1)!$. Thus for every $\eps>0$, with $u=\lceil 1/\eps\rceil$,
+\begin{equation}\label{eq:block}
+ \log n\ge\hier{k}{u}\max\left\{8,\log((k+1)!),\sum_{p\in S}\log p\right\}
+       \quad\Longrightarrow\quad \SD{P_k(n)}<n^{1+\eps}.
+\end{equation}
+This supplies a threshold for Mahler's estimate as requested by Erd\H{o}s \cite[p.~30, after (15)]{E76}. In \cite[p.~76]{E} he asks again, with all primes up to a given limit. In that case one may replace the sum by the limit times $\log4$, by Chebyshev's bound.
+
+\paragraph{A computable error tending to zero.}
+Let $W$ be the ratio of $\log n$ to the maximum in \eqref{eq:one}. For fixed $k$ and $W\to\infty$ put $Z=\log_2 W$. For large $Z$ an admissible $u$ is
+\[
+  \left\lfloor
+  \left(\frac{Z}{15\cdot2^{62}(1+\log_2\max(4k+2,8Z))^3}\right)^{1/4}
+  \right\rfloor .
+\]
+Indeed $1\le u\le Z$ and $\hier{k}{u}\le W$ by substitution. This gives
+$1/u\ll_k ((1+\log\log W)^3/\log W)^{1/4}$. The formal proof for fixed $S,k$ uses the largest admissible integer $u\le n$, defined to be zero if none exists. It tends to infinity since every fixed $u$ eventually works. The constants above are too large for practical enumeration.
+
+\paragraph{A distinction concerning the support.}
+If the $r$ primes are specified in advance, \eqref{eq:block} applies to them. The notation for the threshold in \cite[p.~30]{E76} displays only $r,k,\eps$. One could ask for a single threshold valid for \emph{every} choice of the $r$ primes. In \Sref{s:card} we settle that stronger reading. In particular it fails already for $r=k=2$. This distinction is separate from Problem 933, the lower bound sought in display (16) of the same article.
+
+\section{The binary estimate}\label{s:binary}
+
+Let $F(X,Y)\in\Z[X,Y]$ be a homogeneous form of degree $k\ge3$ with nonzero discriminant. For a primitive integral pair, sign changes and a possible interchange of the variables reduce us to
+$0<a\le b$, $b=\max(|x|,|y|)\ge2$. A zero coordinate in a primitive pair would give height one. Make the same substitutions in $F$. Put
+\[
+       f(T)=F(T,1),\qquad r(T)=F(1,T),\qquad M=F(a,b)\ne0.
+\]
+Both polynomials are separable. Each has degree at least $k-1$, since a projective root has multiplicity at most one. Choose a nonconstant $g\in\Z[T]$ separable over $\Q$ with $g=fU=rV$ for $U,V\in\Z[T]$. For example, take the least common multiple over $\Q$ and multiply by a common denominator of its two cofactors. This construction allows $f$ and $r$ to share roots.
+
+For a positive divisor $d$ of $M$ put
+\begin{align*}
+ \Lambda &= \max\{8,\log\rad d,\log\Lnorm g,\log\Lnorm f+\log\Lnorm U\},\\
+ \cut{m}{u}&=\hier{m}{4u}+2u.
+\end{align*}
+\begin{theorem}\label{t:two}
+If $\log b\ge \cut{k+\deg g}{u}\Lambda$, with $u\ge1$ an integer, then
+\begin{align}
+  d\,\Lnorm f\,b^{k-2-1/u}&< |M|, \label{eq:joint}\\
+  d&< |M|^{(2+1/u)/k}.\label{eq:two}
+\end{align}
+\end{theorem}
+Taking $d=\SD M$ yields the bound with $\log\rad d$ replaced in the hypothesis by $\sum_{p\in S}\log p$. If $|M|$ is small relative to $b^k$, \eqref{eq:joint} also takes this real-place information into account. To apply the statement to all signs and orders one may compute the maximum over the finitely many substitutions.
+
+
+\paragraph{Relation to other estimates.}
+Bugeaud, Evertse and Gy\H{o}ry \cite[Theorems 2.1 and 2.4]{BEG} obtained the exponents $1/k+\eps$ for a polynomial and $2/k+\eps$ for a binary form, with fixed coefficients and prime set. Their Theorems 2.2 and 2.5 supply effective estimates with different exponents. The first exponent also follows effectively from \eqref{eq:one} since $|f(n)|\ge n^k/2$ for $n\ge 2\Lnorm f$. For instance take $u$ with $1/u\le k\eps$. For blocks of consecutive integers Stewart \cite[pp.~1524--1526]{St} had obtained effective estimates using logarithmic forms, including stronger information when a complementary cofactor is bounded.
+
+There is further prior work in the recent Lean sources \cite{AAC,AAClog}. In particular the latter records bounds for the part of a binary form value outside $S$, involving a parameter $j$, an admissible exponent $\kappa$ and the term $(j-1)\sum_{p\in S}\log p$. To see how close this formulation is, fix $\kappa>2$. Its admissibility condition uses a binomial tail with $2j-1$ trials, probability $1/\kappa$, and threshold $j$. For any fixed degree the tail tends to zero as $j$ grows. Thus bounds of that shape with arbitrarily small losses already give the qualitative fixed-support exponents. General effective radical bounds also give such implications, by
+$\rad M\le\rad d\,|M|/d$. Here the quantitative point is the displayed cutoff, with logarithm $O(u^4(1+\log(k+u))^3)$ for its multiplicative factor when $\deg g\le 2k$. The proofs use the short-vector inequality directly. No claim is made to priority for effectivity in general.
+
+
+\section{The short-vector argument}\label{s:box}
+
+We spell out the two-dimensional input from the effective Subspace Theorem work of Alp\"oge, an anonymous collaborator and Claude \cite{AAC}, as rewritten by Sernau and Claude \cite{S}. This also records the precise specialization needed to reproduce the proofs.
+
+\paragraph{The input.}
+Use $\Q$, normalized by $|p|_p=p^{-1}$ and the usual absolute value at infinity. A frame consists of integral $2\times2$ matrices $A,E$ and a rational number $\alpha$, with $\det(A+xE)=\det A\ne0$ identically. We use two frames. Each place $v$ is assigned one frame, and the same polynomial $g\in\Z[T]$ of positive degree, separable over $\Q$, is used throughout. Put
+\[
+           A+\alpha E,\qquad g(\alpha)E
+\]
+for the two matrices tested at the place. Let $s_{v,1},s_{v,2}\ge1$ be real sides equal to one away from finitely many places. A rational invertible matrix $Y$ has logarithmic lengths $t_0,t_1$ if, for both test matrices $D$, the $(i,j)$ entry of $DY$ has $v$-absolute value at most
+$s_{v,i}\exp(\chi_{v=\infty}t_j)$. Use
+\[
+              V_{\rm box}=\sum_v\sum_i \log s_{v,i}.
+\]
+In each application $\Lambda\ge8$, the absolute values of the matrix coefficients of $A,E$ and of the coefficients of $g$ are at most $e^\Lambda$, and the exceptional finite primes for the sides have total logarithmic weight at most $\Lambda$. Each $\alpha$ has local absolute value at most one at its assigned finite places and at most $e^\Lambda$ when assigned to infinity.
+
+Here is the specific inequality used. Suppose $q=2m\ge2\deg g$, $X=8v_0$ with integral $v_0\ge1$, and $B>0$. Use the usual absolute logarithmic heights of rational numbers and of projective points. Assume
+\begin{gather}
+ B\ge \hier{m}{v_0}\Lambda,\qquad V_{\rm box}\le 2B,\qquad |t_i|\le B,\nonumber\\
+ H_{\log}(\alpha),\ H_{\log}(Y_{ij})\le 8B,\qquad
+ 0\le \rho\le t_1-t_0,\nonumber\\
+ \left(4+\tfrac18\right) B
+       \le (X+1)(\rho-V_{\rm box}-t_0-t_1).\label{eq:share}
+\end{gather}
+Then the first column satisfies
+\begin{equation}\label{eq:out}
+               qX H_{\log}(Y_{\cdot,0})\le B .
+\end{equation}
+This is \code{height_col_le_of_gap} in \cite{Box} with two rows and two frames. The original implementation assumes irreducibility of $g$. Its uses are to get positive degree and separability for reduction at the good primes. Assuming those two properties directly gives the same inequality with the same constants. The full adapted proof is in \file{Mahler/SeparableBox.lean}. In the notation of \cite{Box}, the threshold is
+$\mathrm{heightThreshold}(2,2m,8v_0,2)=\hier{m}{v_0}$. Our matrices have determinant $\pm1$ before the basis change.
+
+\subsection{Integer arguments}
+
+\begin{proof}[Proof of Theorem~\ref{t:one}]
+Take $\Lambda$ equal to the maximum in \eqref{eq:one}. Suppose
+$J=\log d\ge(1+1/u)h$, where $h=\log n>0$. Since $d\le|f(n)|\le \Lnorm f\,n^k$, we have $J\le(k+1)h$. Use $g=f$, $A=I$ and the frames
+\[
+\begin{array}{c|c|c|c}
+  \text{place}& E&\alpha&(s_{v,1},s_{v,2})\\
+  \hline
+  \infty&0&0&(n,1)\\
+  p\text{ finite}&e_{12}&n&(1,|1/d|_p).
+\end{array}
+\]
+Here $e_{ij}$ denotes a matrix unit. Use
+\[
+      Y=\begin{pmatrix}-n/d&1\\1/d&0\end{pmatrix},\qquad
+      (t_0,t_1)=(-J,-h).
+\]
+At infinity the columns fit the sides dilated by $d^{-1}$ and $n^{-1}$. At a finite prime the two products are
+\[
+     \begin{pmatrix}0&1\\1/d&0\end{pmatrix},\qquad
+     \begin{pmatrix}f(n)/d&0\\0&0\end{pmatrix}.
+\]
+The entry $f(n)/d$ is integral. The side cost is exactly $\log\rad d$, and $V_{\rm box}=h+J$. The heights of the entries and approximations are at most $J$.
+
+Take $q=2k$, $X=8u$, $B=J$, $\rho=J-h$. The right side in \eqref{eq:share} is $(8u+1)(J-h)$. Since $J\le(u+1)(J-h)$ and $8u+1\ge(4+1/8)(u+1)$, the inequality holds. The first column represents $[-n:1]$, so \eqref{eq:out} gives $16ku h\le J$. This contradicts $J\le(k+1)h$.
+\end{proof}
+
+\subsection{Primitive pairs}
+
+\begin{proof}[Proof of Theorem~\ref{t:two}]
+Write
+\[
+ h=\log b,\qquad J=\log d,\qquad K=\log|M|,\qquad
+ \delta=kh+\log\Lnorm f-K,\qquad B=J+\delta .
+\]
+Then $\delta\ge0$ and $B\le kh+\log\Lnorm f\le(k+1)h$, by $d\le|M|$ and the threshold. We prove $B<(2+1/u)h$.
+
+Use the frame $A=I,E=e_{12},\alpha=a/b$ at infinity and at all primes $p\nmid b$. At $p\mid b$, the coprimality gives $p\nmid a$. Use
+\[
+           A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+           \qquad E=e_{11},\qquad \alpha=b/a .
+\]
+Both approximations are integral at their assigned primes. Take
+\[
+ Y=\begin{pmatrix}-a/d&1\\b/d&0\end{pmatrix},\quad
+ (t_0,t_1)=(h-B,0),\quad (s_{\infty,1},s_{\infty,2})=(e^\Lambda,e^\delta),
+ \quad (s_{p,1},s_{p,2})=(1,|1/d|_p).
+\]
+The first frame gives the two products
+\[
+ \begin{pmatrix}0&1\\b/d&0\end{pmatrix},\qquad
+ \begin{pmatrix}g(a/b)b/d&0\\0&0\end{pmatrix}.
+\]
+At $p\nmid b$, $g(a/b)/d=(M/d)b^{-k}U(a/b)$ is integral locally. At infinity,
+\[
+       |g(a/b)|\le |M|b^{-k}\Lnorm U\le e^{\Lambda-\delta}.
+\]
+The first-column bounds at infinity are therefore $e^{\Lambda+h-B}$ and $e^{\delta+h-B}$. At $p\mid b$ the products are
+\[
+ \begin{pmatrix}0&b/a\\-a/d&1\end{pmatrix},\qquad
+ \begin{pmatrix}-g(b/a)a/d&g(b/a)\\0&0\end{pmatrix}.
+\]
+Here $g(b/a)/d=(M/d)a^{-k}V(b/a)$ is integral locally. Thus the sides work in either chart.
+
+Assume $B\ge(2+1/u)h$. Set $q=2(k+\deg g)$, $X=32u$, $\rho=B-h$. The volume is $V_{\rm box}=\Lambda+B\le2B$ and all entry and approximation heights are at most $h+J\le2B$. The threshold implies $2u\Lambda\le h$ and $B\ge\hier{k+\deg g}{4u}\Lambda$. Now
+\[
+ \rho-V_{\rm box}-t_0-t_1=B-2h-\Lambda
+      \ge \tfrac12(B-2h)\ge\frac{B}{4u+2}.
+\]
+This implies \eqref{eq:share}. The first column has height $h$ by primitivity. But \eqref{eq:out} gives $qXh\le B\le(k+1)h$, a contradiction. This proves \eqref{eq:joint}.
+
+Put $\sigma=2+1/u\le k$. If $K\ge kh$, then $J\le B<\sigma h\le(\sigma/k)K$. If $K<kh$, then $J<K-(k-\sigma)h\le (\sigma/k)K$. This proves \eqref{eq:two}.
+\end{proof}
+
+
+\section{Can the cutoff depend on cardinality alone?}\label{s:card}
+
+For integers $k\ge1$ and $r\ge0$, let $\mathcal U(k,r)$ mean that for every $\eps>0$, there is $N(k,r,\eps)$ such that
+$\SD{P_k(n)}<n^{1+\eps}$ whenever $n\ge N(k,r,\eps)$ and $S$ is any set of $r$ primes.
+
+\begin{theorem}\label{t:card}
+$\mathcal U(k,r)$ holds if and only if $k=1$ or $r\le1$. If $k,r\ge2$ then for arbitrarily large $n$ there is an $S$ of size $r$ for which
+$\SD{P_k(n)}>n^{16/15}$. More precisely, for every integer $m$ with $\log m\ge256$, there are more than $m^{15}/16$ integers $1\le i<m^{15}$ for which $i$ and $i+1$ each have a prime divisor greater than $m^8$.
+\end{theorem}
+
+A stronger qualitative lower bound follows from earlier work. Hildebrand's result discussed immediately before \cite[Theorem 1.19]{T} and that theorem of Ter\"av\"ainen imply that, for every $0<\eps<1$, both $P^+(i)$ and $P^+(i+1)$ exceed $i^{1-\eps/2}$ on a set of positive lower density. Here $P^+$ denotes the largest prime divisor. Take the two intervals in \cite{T} equal, with both endpoints strictly between $1-\eps/2$ and $1$. Thus for $k=r=2$ the exponent $2$ is the exact upper limit when the primes can change. We give a separate proof with a concrete count and a formal verification.
+
+\begin{proof}
+For $k=1$ the full product is $n+1$. In general,
+\[
+       \SD{P_k(n)}\le k!(n+k)^r,
+\]
+because $P_k(n)=k!\binom{n+k}k$ and the power of any one prime dividing the binomial coefficient is at most $n+k$, by Legendre's formula. This settles $r\le1$.
+
+Write $W_t(z)=\sum_{p\le t}\nu_p(z)\log p$. For $t\mid N$ and $t\ge1$ we have
+\begin{equation}\label{eq:mass}
+ N(\log t-1)\le W_t(N!)\le N(\log t+14).
+\end{equation}
+For the lower bound, $(t!)^{N/t}\mid N!$ and $\log(t!)\ge t(\log t-1)$. For the upper bound put $s=N/t$. For each $p\le t$,
+\[
+   \nu_p(N!)\le s\big(\nu_p(t!)+2\lfloor\log_p t\rfloor\big).
+\]
+Indeed $(p-1)\nu_p(z!)=z-s_p(z)$, where the base-$p$ digit sum $s_p(t)$ is at most $(p-1)(1+\lfloor\log_p t\rfloor)$. Now use $\log(t!)\le t\log t$ and
+$\sum_{p\le t}\lfloor\log_p t\rfloor\log p=\psi(t)\le(\log4+4)t<7t$.
+
+Set $N=m^{15}$ and write $l=\log m$. For $1\le i\le N$ define
+\[
+           w(i)=11\log i-15W_{m^8}(i)+4W_{m^{11}}(i).
+\]
+If $i$ has no prime divisor above $m^8$ then $w(i)=0$. Otherwise there is a unique such prime $p$, of multiplicity one, since $m^{16}>N$. We have
+\[
+ w(i)=\begin{cases}
+          15\log p & m^8<p\le m^{11},\\
+          11\log p & p>m^{11}.
+       \end{cases}
+\]
+In either case $w(i)\le165l$. By \eqref{eq:mass},
+\[
+  \sum_{i=1}^{N} w(i)
+   \ge N\big(11(15l-1)-15(8l+14)+4(11l-1)\big)
+   =N(89l-225).
+\]
+Put $w(0)=0$ and observe $w(N)=0$. Let $D$ count adjacent pairs with both weights positive. Summing $w(i)+w(i+1)$ for $0\le i<N$ gives
+\[
+    2N(89l-225)\le 165l(N+D).
+\]
+For $l\ge256$ this forces $D>N/16$.
+
+Choose such a pair and write $n=i-1$. The two primes are distinct and their product exceeds $m^{16}\ge n^{16/15}$. They both divide $P_k(n)$ if $k\ge2$. Also $n\ge m^8$, and we can enlarge the support to any prescribed size $r\ge2$.
+\end{proof}
+
+
+\section{Two binomial cutoffs}\label{s:cut}
+
+Let $U_y(n,k)=\prod_{p\le y}p^{\nu_p\binom nk}$. Following Erd\H{o}s \cite[pp.~76--77]{E}, define
+\[
+  A(n)=\min\{k:0\le k\le n,\ U_k(n,k)>n^2\},\quad
+  \BP=\min\{y\in\N:U_y(n,k)>n^2\}.
+\]
+Minima are used only when the sets are nonempty. The first cutoff occurs in Problem 684 \cite{Bloom}. Its growth on exceptional rows and on typical rows has been studied in \cite{A,B,Li,Andrei}. The following bounds hold pointwise.
+
+\begin{theorem}\label{t:bin}
+If $n\ge4$, $0\le k\le n$ and $U_k(n,k)\ge n^2$, then
+\begin{equation}\label{eq:A}
+              k>\exp\left((\log\log n/2^{80})^{1/3}\right).
+\end{equation}
+For $n\ge2$ and $1\le k\le n$ with
+$\log n\ge\hier{k}{1}\max(8,\log(k!))$, every integer $y$ with $U_y(n,k)\ge n^2$ satisfies
+\begin{equation}\label{eq:B}
+              y>\frac{\log n}{\hier{k}{1}\log 4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{t:one} to $f(X)=X(X-1)\cdots(X-k+1)$, with $\Lnorm f=k!$, and $d=U_y(n,k)$. Since $f(n)=k!\binom nk$, this is a divisor. Its radical has logarithm at most $\vartheta(y)\le y\log4$, giving \eqref{eq:B}. When $y=k$ its radical divides $k!$. A hit requires $k\ge2$, and the threshold
+$\log n\ge\hier{k}{1}\max(8,\log(k!))$ must fail. Use
+\[
+   \size{k,1}\le10\log k,\qquad
+   \log\hier{k}{1}\le 2^{78}(\log k)^3,\qquad
+   \log\max(8,\log(k!))\le20(\log k)^3 ,
+\]
+where the last estimate follows from $\max(8,\log(k!))\le8k^2$. Taking logarithms gives \eqref{eq:A}.
+\end{proof}
+For large $n$ and $3\le k\le n-3$, $\binom nk\ge\binom n3>n^2$, so $\BP$ exists. The next result concerns all these columns at once.
+
+\begin{theorem}\label{t:all}
+Let $\gamma$ be Euler's constant and $\beta=e^\gamma/2$. For infinitely many $n$,
+\begin{equation}\label{eq:all}
+          \max_{3\le k\le n-3}\log B(n,k)
+           \ \ll\ \frac{\log n}{(\log\log n)^\beta\log\log\log n}.
+\end{equation}
+Consequently the liminf and limsup of the maximum divided by $\log n$ are $0$ and $1$, respectively.
+\end{theorem}
+The construction uses the same three consecutive integers throughout a row. Earlier work on long runs of smooth integers includes Balog and Wooley \cite{BW}. Here a large \emph{portion} of the product of the three integers suffices, which allows the cutoff to be made smaller. Theorem~\ref{t:all} has a written proof. It is independent of the effective height estimates.
+
+\subsection{The central columns}
+
+For an absolute constant $C$ sufficiently large put
+\[
+ y=\exp\big(C(\log n)^{2/3}(\log\log n)^{1/3}\big).
+\]
+We have $B(n,k)\le y$ for all sufficiently large $n$ and every $y^2\le k\le n-y^2$. Indeed, let $\psi_0(t)=\{t\}-1/2$ off the integers and zero at integers. Granville and Ramar\'e \cite[(5.1)]{GR} give, for $y\le x$,
+\[
+ \left|\sum_{p\le y}\psi_0(x/p)\log p\right|
+ \ll \left(y\exp\!\left(-c\,\frac{(\log y)^3}{(\log x)^2}\right)
+              +y^{3/2+1/10}x^{-1/2}\right)(\log x)^5
+\]
+with some $c>0$. This is $o(y)$ uniformly for $y^2\le x\le n$, taking $cC^3>6$. Replacing $\psi_0(x/p)$ by $\{x/p\}-1/2$ for an integer $x$ costs at most $(\log x)/2$ in the sum. Hence the first level of Legendre's formula gives
+\[
+ \log U_y(n,k)\ \ge\!
+ \sum_{p\le y}\big(\{k/p\}+\{(n-k)/p\}-\{n/p\}\big)\log p
+           =(\tfrac12+o(1))y>2\log n
+\]
+by the prime number theorem. The convention for the sawtooth at jumps has no effect on the estimate.
+
+\subsection{The outer columns}
+
+Let $Y\to\infty$ and take $m=\prod_{3\le p\le Y}p$ and $n=2^m+1$. Then $m$ is odd and squarefree, and $\log\log n\sim Y$. In addition to $n-1=2^m$ we have
+\[
+         n-2=\prod_{d\mid m}\Phi_d(2),\qquad
+         n=\prod_{d\mid m}\Phi_{2d}(2).
+\]
+For every $j\ge1$,
+$\log\Phi_j(2)=\varphi(j)\log2+O(1)$ with an absolute constant. This follows by M\"obius inversion since $\sum_{i\ge1}|\log(1-2^{-i})|<\infty$. Write $d=m/r$. In both products the degree at $r$ equals $\varphi(m)/\varphi(r)$.
+
+We require a precise estimate on the mass of the largest degrees. For $R\ge2$,
+\begin{equation}\label{eq:tail}
+   \sum_{\substack{r\ {\rm odd,\ squarefree}\\\varphi(r)<R}}
+                   \frac1{\varphi(r)}\le \frac12\log R+O(1).
+\end{equation}
+To verify it, on odd integers write $\mu^2(r)r/\varphi(r)=1*g(r)$, with $*$ denoting Dirichlet convolution. The multiplicative function $g$ has
+$g(p)=1/(p-1)$, $g(p^2)=-p/(p-1)$ and $g(p^a)=0$ for $a\ge3$. Thus
+$\sum |g(r)|(1+\log r)/r<\infty$ and $\sum g(r)/r=1$, since each Euler factor at one equals one. Summation using $\sum_{j\le z,\ j\ {\rm odd}}1/j=\frac12\log z+O(1)$ gives the asserted bound for $r<R$. For $r\ge R$ with $\varphi(r)<R$ use
+\[
+   \frac1{\varphi(r)}\le \frac R{r^2}\left(\frac r{\varphi(r)}\right)^2 .
+\]
+The mean of $(r/\varphi(r))^2$ is bounded, by expanding it as a divisor sum with nonnegative terms and using the convergent product
+$\prod_p(1+((1-1/p)^{-2}-1)/p)$. Summing over dyadic intervals starting at $R$ adds $O(1)$.
+
+Take $R=c_0Y^\beta$ with $c_0>0$ small and fixed. Retain all the cyclotomic factors with $\varphi(r)\ge R$. By Mertens' product formula with the classical prime number theorem error,
+\[
+     \frac{\varphi(m)}m=\frac{2e^{-\gamma}}{\log Y}
+                          \left(1+O(1/\log Y)\right).
+\]
+Thus every retained factor has logarithm $\ll\log n/(Y^\beta\log Y)$. In each product the proportion of the total degree omitted is
+\[
+ \frac{\varphi(m)}m
+    \sum_{\substack{r\mid m\\\varphi(r)<R}}\frac1{\varphi(r)}
+ \le \frac{2e^{-\gamma}}{\log Y}\big(1+O(1/\log Y)\big)
+      \big(\tfrac{\beta}{2}\log Y+\tfrac12\log c_0+O(1)\big).
+\]
+The leading constant is exactly $1/2$. The error constants can be taken independently of $c_0\le1$ once $R\ge2$. Taking $c_0$ sufficiently small makes the right side at most $1/2-c_1/\log Y$ for some $c_1>0$. The total error in converting degrees to logarithms is $O(2^{\pi(Y)})=o(m/\log Y)$ by the prime number theorem.
+
+Take $z=\exp(C_1\log n/(Y^\beta\log Y))$ with $C_1$ sufficiently large, and write $[w]_{\le z}$ for the part of $w$ supported on primes at most $z$. The retained products, together with $2^m$, show
+\[
+       [n(n-1)(n-2)]_{\le z} > n^{2+c_2/\log Y}
+\]
+for a constant $c_2>0$. No coprimality between the cyclotomic factors is needed. By symmetry we only need the columns $3\le k\le y^2$ that the first argument may have missed. The identity
+\[
+    \binom nk\, k(k-1)(k-2)=n(n-1)(n-2)\binom{n-3}{k-3}
+\]
+gives $U_z(n,k)\ge [n(n-1)(n-2)]_{\le z}/k^3>n^2$, since $\log k\le 2\log y=o(\log n/\log Y)$. As $y<z$ for large $n$ this proves \eqref{eq:all}. Finally, if $n>3$ is prime then removing the factor $n$ from $\binom n3$ leaves less than $n^2$, so $B(n,3)=n$ for all sufficiently large primes. Every cutoff is at most $n$. This proves both asserted limits.\hfill$\square$
+
+
+\section{Verification and scope}
+
+The repository \href{https://github.com/IulianRobert94/effective-mahler}{effective-mahler} uses Lean 4.36 and an exact revision of \cite{S}. The entry point \file{Mahler.lean} prints the final statements and their dependencies. No extra axioms are required. The core of Theorem~\ref{t:card}, including the explicit count, uses Mathlib alone.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration under \code{Mahler}\\
+\midrule
+Theorem~\ref{t:one} and \eqref{eq:block}&\code{divisor_bound}, \code{epsilon15}, \code{vanishing15}\\
+Short-vector input &\code{Subspace.SeparableRootBox.height_col_le_of_gap}*\\
+Theorem~\ref{t:two} &\code{Binary.binary_defect}, \code{Binary.small_part}\\
+Common multiple and prime part &\code{Binary.exists_charts}, \code{Binary.effective_prime_part}\\
+Theorem~\ref{t:card} &\code{Moving.uniform_iff}, \code{Moving.many_pairs}\\
+Theorem~\ref{t:bin} &\code{pointwise684}, \code{prime_window}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small *Full name, in the \code{Subspace} namespace.}
+
+The binary theorem in Lean takes the two affine polynomials, with the identities $b^kf(a/b)=M=a^kr(b/a)$, and positive coprime $a\le b$. The geometric interpretation, sign reductions, comparison with previous results, closed-form choice of the vanishing error and Theorem~\ref{t:all} are written arguments. The repository also proves the known upper-bound variant of Problem 933, using the corresponding Formal Conjectures statement. The two-prime lower-bound question and the sharp upper order in Problem 684 remain outside these results.
+
+\paragraph{Acknowledgements.}
+OpenAI Codex assisted as a research, proof development, verification and writing tool. The author is responsible for the statements and their interpretation.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{A} B.~Alexeev, M.~Putterman, M.~Sawhney, M.~Sellke and G.~Valiant.
+\href{https://arxiv.org/abs/2603.29961}{Short proofs in combinatorics and number theory}.
+arXiv:2603.29961 (2026), Theorem 2.1.
+\bibitem{AAC} L.~Alp\"oge, an anonymous collaborator and Claude.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{Lean developments in Diophantine geometry and number theory} (2026).
+See also \href{https://math.mit.edu/~drew/abc-lean/bridges/index.html}{A.~V.~Sutherland's verification of the statement bridges}.
+\bibitem{AAClog} L.~Alp\"oge, an anonymous collaborator and Claude.
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/AbcPolynomialMethod/BinaryFormValueBounds/LogSum.lean}{Binary form value bounds, LogSum},
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/AbcPolynomialMethod/BinaryFormValueBounds/ComputableCondition.lean}{ComputableCondition}.
+See the predicates \code{PrimeIsCoprimeCondition_2} and \code{RangeCondition}.
+\bibitem{Andrei} I.~R.~Andrei.
+\href{https://github.com/IulianRobert94/binomial-carry-windows}{Binomial carry windows}. Paper and Lean proofs (26 December 2026).
+\bibitem{B} J.~H.~Bae.
+\href{https://arxiv.org/abs/2604.23784v3}{Unbounded logarithmic limsup in Erd\H{o}s Problem 684 via shifted carry scheduling}.
+arXiv:2604.23784v3 (3 September 2026).
+\bibitem{BW} A.~Balog and T.~D.~Wooley.
+\href{https://www.math.purdue.edu/~twooley/publ/1998\%20consec.pdf}{On strings of consecutive integers with no large prime factors} (1998).
+\bibitem{Bloom} T.~F.~Bloom (ed.).
+\href{https://www.erdosproblems.com/684}{Erd\H{o}s problem 684} and
+\href{https://www.erdosproblems.com/933}{Erd\H{o}s problem 933}.
+See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/933.lean}{Lean statements for Problem 933}.
+\bibitem{BEG} Y.~Bugeaud, J.-H.~Evertse and K.~Gy\H{o}ry.
+\href{https://arxiv.org/abs/1708.08290}{S-parts of values of univariate polynomials, binary forms and decomposable forms at integral points}.
+\href{https://doi.org/10.4064/aa170828-7-3}{Acta Arithmetica}. Theorems 2.1, 2.2, 2.4 and 2.5.
+\bibitem{E76} P.~Erd\H{o}s.
+\href{https://users.renyi.hu/~p_erdos/1976-39.pdf}{Problems and results on number theoretic properties of consecutive integers and related questions}. Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (1976), 25--44, pp.~30--31.
+\bibitem{E} P.~Erd\H{o}s.
+\href{https://static.renyi.hu/~p_erdos/1979-23.pdf}{Some unconventional problems in number theory}.
+\emph{Acta Math. Acad. Sci. Hungar.} 33 (1979), 71--80.
+\bibitem{GR} A.~Granville and O.~Ramar\'e.
+\href{https://dms.umontreal.ca/~andrew/PDF/ramare.pdf}{Explicit bounds on exponential sums and the scarcity of squarefree binomial coefficients}.
+\emph{Mathematika} 43 (1996), 73--107. Equation (5.1) on p.~18 of the linked text.
+\bibitem{H} A.~Hildebrand.
+On a conjecture of Balog. \emph{Proc. Amer. Math. Soc.} 95 (1985), 517--523.
+\bibitem{Li} E.~Li.
+\href{https://arxiv.org/abs/2606.08216}{Erd\H{o}s Problem 684 at Density One: Small-prime Parts of Binomial Coefficients and Gaussian Fluctuations}.
+arXiv:2606.08216 (2026), Corollary 1.2.
+\bibitem{S} L.~Sernau and Claude.
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{Lean 4 edition of the arithmetic proofs}, revision \code{6b1a33c1a329} (18 December 2026).
+\bibitem{Box} L.~Sernau and Claude.
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/BoxInequality.lean#L782-L840}{BoxInequality}, especially lines 202--203, 366--374 and 782--840.
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/AuxiliaryParameters.lean#L90-L99}{AuxiliaryParameters}, lines 90--99.
+\bibitem{St} C.~L.~Stewart.
+\href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/cms-jbolyai-1981_0.pdf}{A note on the product of consecutive integers}. Topics in Classical Number Theory, Colloq. Math. Soc. J\'anos Bolyai 34 (1984), Theorems 1 and 2.
+\bibitem{T} J.~Ter\"av\"ainen.
+\href{https://arxiv.org/pdf/1710.01195}{On binary correlations of multiplicative functions}, Theorem 1.19 and the discussion of \cite{H} immediately preceding it.
+\end{thebibliography}
+\end{document}
